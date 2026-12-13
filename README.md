@@ -37,7 +37,8 @@ Metrik utamanya macro-F1 karena kelas netral hanya 10% dari data training. Semua
 Kelas netral paling sulit: 28 dari 42 kesalahan IndoBERT ada di kelas ini.
 
 ## Isi folder
-- `notebook/sentimen_indobert.ipynb`: EDA, baseline, fine-tuning, evaluasi. Dataset diunduh otomatis saat dijalankan.
+- `notebook/sentimen_indobert.ipynb`: EDA, baseline, fine-tuning, evaluasi.
+- `data/`: dataset SmSA dan NusaX bahasa Indonesia, disalin tanpa perubahan dari sumbernya.
 - `api/`: layanan FastAPI dan tesnya.
 - `paper/`: sumber LaTeX, referensi, dan `main.pdf`.
 - `results/`: semua angka hasil eksperimen dan prediksi data test.
@@ -89,3 +90,5 @@ python deploy/space/app.py
 
 ## Sumber
 Dataset SmSA dan model dasar `indobenchmark/indobert-base-p1` berasal dari [IndoNLU](https://github.com/IndoNLP/indonlu) (Wilie dkk., 2020; Purwarianti dan Crisdayanti, 2019), berlisensi MIT.
+
+Data NusaX (`data/nusax_ind_*.csv`) berasal dari [IndoNLP/nusax](https://github.com/IndoNLP/nusax) (Winata dkk., 2023), berlisensi CC BY-SA. Data ini hanya dipakai untuk mengecek tumpang tindih dengan SmSA.
