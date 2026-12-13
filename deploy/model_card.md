@@ -63,7 +63,7 @@ clf("Pelayanannya cepat banget, mantap!")
 
 `temperature.json` holds a temperature (1.125) fitted on validation data. The pipeline above does not apply it. For calibrated confidence, divide the logits by it before the softmax; this lowers the expected calibration error on the test set from 0.032 to 0.021.
 
-`onnx/model_quantized.onnx` is an int8 version (126 MB) for Transformers.js. It changes 2 of the 500 test predictions.
+`onnx/model_quantized.onnx` is an int8 version (126 MB) for Transformers.js. Measured in Chrome, it gives the same label as the fp32 model on all 500 test texts (88.9% macro-F1). In ONNX Runtime for Python it changes 2 labels (89.6%).
 
 ## Dataset
 

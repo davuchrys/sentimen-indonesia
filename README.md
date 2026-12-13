@@ -1,4 +1,21 @@
-# Analisis Sentimen Bahasa Indonesia dengan IndoBERT
+# Indonesian Sentiment Analysis with IndoBERT
+
+**[Live demo](https://huggingface.co/spaces/davuchrys/sentimen-bahasa-indonesia)** · **[Model](https://huggingface.co/davuchrys/indobert-smsa-sentiment)** · **[Report (PDF, English)](paper/main.pdf)**
+
+This project classifies Indonesian reviews and comments as positive, neutral, or negative. I fine-tuned IndoBERT on the SmSA dataset (11,000 training texts) and compared it with tuned TF-IDF baselines under the same validation-only selection. IndoBERT reaches 88.9% macro-F1 on the 500-text test set, 17.2 points above logistic regression (95% bootstrap interval 12.9 to 21.9). The repository includes the training notebook, an IEEE-format report, a FastAPI service, and a demo that runs the model in the visitor's browser.
+
+| Model | Macro-F1 | Accuracy |
+|---|---|---|
+| TF-IDF + logistic regression (tuned) | 71.7% | 79.4% |
+| TF-IDF + linear SVM (tuned) | 73.2% | 80.2% |
+| **IndoBERT (deployed, seed 42)** | **88.9%** | **91.6%** |
+| IndoBERT, mean of 5 seeds | 89.1% ± 1.0 | 91.7% ± 0.8 |
+
+The neutral class remains the hardest: IndoBERT finds 68% of neutral texts and logistic regression 33%.
+
+---
+
+# Versi Bahasa Indonesia
 
 Menebak sentimen kalimat bahasa Indonesia (positif, netral, negatif) pada dataset SmSA.
 
@@ -36,6 +53,15 @@ Metrik utamanya macro-F1 karena kelas netral hanya 10% dari data training. Semua
 
 Kelas netral paling sulit: 28 dari 42 kesalahan IndoBERT ada di kelas ini.
 
+### Versi int8 untuk demo
+| Cara menjalankan | Macro-F1 | Akurasi | Label yang berubah dari fp32 | Sumber |
+|---|---|---|---|---|
+| fp32, PyTorch | 88,9% | 91,6% | - | `results/results.json` |
+| int8, di browser (dipakai demo) | 88,9% | 91,6% | 0 dari 500 | `results/onnx_int8_browser.json` |
+| int8, ONNX Runtime Python | 89,6% | 92,0% | 2 dari 500 | `results/onnx_int8.json` |
+
+Bobot int8-nya sama. Browser dan Python memakai implementasi hitungan yang berbeda, sehingga dua teks yang skornya hampir seri bisa mendapat label lain.
+
 ## Isi folder
 - `notebook/sentimen_indobert.ipynb`: EDA, baseline, fine-tuning, evaluasi.
 - `data/`: dataset SmSA dan NusaX bahasa Indonesia, disalin tanpa perubahan dari sumbernya.
@@ -67,6 +93,7 @@ Dari folder `paper/`: `python make_numbers.py`, `pdflatex main`, `bibtex main`, 
 pip install onnx onnxruntime onnxscript
 python deploy/export_onnx.py              # buat dan uji model ONNX, hasil uji di results/onnx_int8.json
 python -m http.server 7862                # coba di http://localhost:7862/deploy/space-static/index.html
+node deploy/test_browser.mjs              # opsional: ukur ulang skor di Chrome, petunjuk ada di dalam file
 python deploy/deploy_static.py            # lihat rencana
 python deploy/deploy_static.py --upload   # unggah, hasilnya PUBLIK
 ```
@@ -88,7 +115,9 @@ $env:MODEL_ID = "models/indobert-smsa"
 python deploy/space/app.py
 ```
 
-## Sumber
+## Lisensi dan sumber
+Kode di repo ini berlisensi [MIT](LICENSE). Folder `data/` mengikuti lisensi sumber aslinya, lihat [data/README.md](data/README.md).
+
 Dataset SmSA dan model dasar `indobenchmark/indobert-base-p1` berasal dari [IndoNLU](https://github.com/IndoNLP/indonlu) (Wilie dkk., 2020; Purwarianti dan Crisdayanti, 2019), berlisensi MIT.
 
 Data NusaX (`data/nusax_ind_*.csv`) berasal dari [IndoNLP/nusax](https://github.com/IndoNLP/nusax) (Winata dkk., 2023), berlisensi CC BY-SA. Data ini hanya dipakai untuk mengecek tumpang tindih dengan SmSA.

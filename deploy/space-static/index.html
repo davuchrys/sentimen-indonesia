@@ -63,8 +63,8 @@
   <div id="examples"></div>
 
   <p class="note" style="margin-top:1.5rem">
-    Model berjalan di perangkatmu, jadi kalimat yang kamu tulis tidak dikirim ke server. Akurasinya 91,6% dan macro-F1 88,9%
-    pada data test SmSA (500 kalimat). Kelas netral paling sering keliru, terutama untuk berita sedih atau fakta yang memakai
+    Model berjalan di perangkatmu, jadi kalimat yang kamu tulis tidak dikirim ke server. Versi int8 di demo ini mendapat akurasi 91,6%
+    dan macro-F1 88,9% pada data test SmSA (500 kalimat), diukur langsung di browser. Hasilnya sama dengan model asli fp32. Kelas netral paling sering keliru, terutama untuk berita sedih atau fakta yang memakai
     kata <em>tidak</em>. Model dilatih dari
     ulasan dan komentar, jadi curhat singkat seperti "aku ngantuk" bisa meleset. Teks di atas 128 potongan kata akan dipotong.
     <a href="https://huggingface.co/davuchrys/indobert-smsa-sentiment" target="_blank" rel="noopener">Lihat modelnya</a> atau
