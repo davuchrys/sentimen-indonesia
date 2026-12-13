@@ -38,14 +38,23 @@
   .bar { height: 100%; background: var(--accent); border-radius: 4px; }
   .pct { text-align: right; font-variant-numeric: tabular-nums; }
   a { color: var(--accent); }
-  #lang { float: right; margin: 0 0 .5rem 1rem; padding: .35rem .75rem; border: 1px solid var(--line); background: var(--card); color: inherit; font-size: .9rem; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  #lang { display: flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+  #lang button { padding: .35rem .75rem; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: .9rem; font-weight: 600; }
+  #lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  #lang button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
   #examples small { display: block; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-  <button type="button" id="lang"></button>
-  <h1 data-t="title">Sentimen Bahasa Indonesia</h1>
+  <div class="head">
+    <h1 data-t="title">Sentimen Bahasa Indonesia</h1>
+    <div id="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-label="Bahasa Indonesia (INA)">INA</button>
+      <button type="button" data-lang="en" aria-label="English (ENG)">ENG</button>
+    </div>
+  </div>
   <p data-t="intro"></p>
 
   <form class="card" id="form">
@@ -136,8 +145,7 @@ function setLang(next) {
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = T[lang][el.dataset.t];
   $("text").placeholder = T[lang].placeholder;
   $("progress").setAttribute("aria-label", T[lang].progress);
-  $("lang").textContent = lang === "id" ? "English" : "Bahasa Indonesia";
-  $("lang").lang = lang === "id" ? "en" : "id";
+  for (const b of $("lang").children) b.setAttribute("aria-pressed", b.dataset.lang === lang);
   status(...current);
   if (rows) show();
 }
@@ -233,7 +241,7 @@ for (const [t, translation] of EXAMPLES) {
   b.addEventListener("click", () => { $("text").value = t; run(); });
   $("examples").append(b);
 }
-$("lang").addEventListener("click", () => setLang(lang === "id" ? "en" : "id"));
+for (const b of $("lang").children) b.addEventListener("click", () => setLang(b.dataset.lang));
 setLang(lang);
 </script>
 </body>
