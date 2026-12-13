@@ -1,0 +1,10 @@
+.venv/
+.cache/
+models/
+__pycache__/
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+data/

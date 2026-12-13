@@ -1,0 +1,34 @@
+\section{Related Work}
+
+\subsection{Datasets for Indonesian Sentiment}
+Purwarianti and Crisdayanti~\cite{purwarianti2019} built SmSA from comments and reviews on several online platforms, with labels assigned by Indonesian linguists, and used it to test a Bi-LSTM with paragraph vectors. Wilie et al.~\cite{wilie2020indonlu} then adopted SmSA as one of the twelve tasks in IndoNLU and fixed the train, validation, and test splits that later papers reuse. NusaCrowd~\cite{cahyawijaya2023nusacrowd} collects further Indonesian corpora, and Aji et al.~\cite{aji2022one} survey why labelled data for the languages of Indonesia remains scarce. NusaX~\cite{winata2023nusax} translates 1{,}000 SmSA instances into ten local languages and English.
+
+Darnoto and Firmawan~\cite{darnoto2026} applied SHAP to models trained on NusaX and found that predictions lean on place names and domain nouns more than on sentiment words. They trace this bias to SmSA itself, which motivates the lexical analysis in Section~\ref{sec:eda}.
+
+\subsection{Models Evaluated on SmSA}
+Table~\ref{tab:prior} lists published SmSA scores. The IndoNLU authors report 67.35 macro-F1 for a Transformer trained from scratch, 82.13 for fastText embeddings trained on Indonesian text, 84.14 for multilingual BERT, and 92.72 for the best IndoBERT-large~\cite{wilie2020indonlu}. NusaBERT~\cite{wongso2025nusabert} extends IndoBERT to regional languages; its large variant loses about five points on SmSA. IndoRobusta~\cite{adilazuarda2023indorobusta} uses SmSA to measure how code-mixed input degrades these models. IndoLEM~\cite{koto2020indolem} and IndoBERTweet~\cite{koto2021indobertweet} provide separately trained Indonesian encoders.
+
+\begin{table}[t]
+\caption{Published Macro-F1 (\%) on the SmSA Test Set, from IndoNLU~\cite{wilie2020indonlu}}
+\label{tab:prior}
+\centering
+\begin{tabular}{llr}
+\toprule
+Model & Pre-training language & Macro-F1 \\
+\midrule
+Transformer from scratch & none & 67.35 \\
+fastText (Indo4B) & Indonesian & 82.13 \\
+mBERT & multilingual & 84.14 \\
+IndoBERT-base (phase one) & Indonesian & 87.73 \\
+IndoBERT-lite-base (phase one) & Indonesian & 90.85 \\
+XLM-R-base~\cite{conneau2020xlmr} & multilingual & 91.39 \\
+XLM-R-large~\cite{conneau2020xlmr} & multilingual & 92.35 \\
+IndoBERT-large (phase one) & Indonesian & 92.72 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{IndoBERT Against Classical Models}
+Other studies fine-tune IndoBERT on their own review corpora. Nugroho et al.~\cite{nugroho2021} reach 84\% accuracy on mobile app reviews, and Faraitody and Lhaksmana~\cite{faraitody2026} report 92.86\% sentiment accuracy on e-commerce reviews. Alfinsyah and Hartato~\cite{alfinsyah2025ros} and Thomson et al.~\cite{thomson2023augmentation} address class imbalance through oversampling and text augmentation, while Chowanda and Muliono~\cite{chowanda2022} stack a Bi-LSTM on IndoBERTweet.
+
+The advantage over linear models is not guaranteed. Zahra et al.~\cite{zahra2026benchmarking} found that a linear SVM beat IndoBERT on Tokopedia reviews (0.5510 against 0.5088 macro-F1), and they attribute the gap to training IndoBERT on a subset of the data. On NusaX, logistic regression outperforms IndoBERT-large for Acehnese, Buginese, and Toba Batak~\cite{winata2023nusax}. Lin et al.~\cite{lin2023linear} argue that text classification papers should include a properly tuned linear baseline for this reason.

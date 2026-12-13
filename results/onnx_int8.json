@@ -1,0 +1,47 @@
+{
+  "size_mb": 125.607016,
+  "valid": {
+    "pytorch": {
+      "macro_f1": 0.9209683256174696,
+      "accuracy": 0.9436507936507936,
+      "neutral_recall": 0.816793893129771,
+      "label_changed": 0,
+      "mean_abs_prob_diff": 0.0,
+      "n": 1260
+    },
+    "int8": {
+      "macro_f1": 0.9186846836447985,
+      "accuracy": 0.942063492063492,
+      "neutral_recall": 0.816793893129771,
+      "label_changed": 2,
+      "mean_abs_prob_diff": 0.0015861594583839178,
+      "n": 1260
+    }
+  },
+  "test": {
+    "pytorch": {
+      "macro_f1": 0.8889358703312191,
+      "accuracy": 0.916,
+      "neutral_recall": 0.6818181818181818,
+      "label_changed": 0,
+      "mean_abs_prob_diff": 0.0,
+      "n": 500
+    },
+    "int8": {
+      "macro_f1": 0.8956559028501475,
+      "accuracy": 0.92,
+      "neutral_recall": 0.7045454545454546,
+      "label_changed": 2,
+      "mean_abs_prob_diff": 0.0019157527713105083,
+      "n": 500
+    },
+    "onnx_fp32": {
+      "macro_f1": 0.8889358703312191,
+      "accuracy": 0.916,
+      "neutral_recall": 0.6818181818181818,
+      "label_changed": 0,
+      "mean_abs_prob_diff": 4.2657134713408595e-08,
+      "n": 500
+    }
+  }
+}

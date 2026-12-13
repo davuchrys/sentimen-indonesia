@@ -1,0 +1,43 @@
+\section{Dataset and Exploratory Analysis}
+\label{sec:eda}
+
+We use SmSA with the official IndoNLU splits~\cite{purwarianti2019,wilie2020indonlu}. Texts arrive lowercased and tokenized, with punctuation and the clitic \emph{-nya} separated by spaces. Table~\ref{tab:data} summarizes the splits.
+
+\begin{table}[t]
+\caption{SmSA Splits}
+\label{tab:data}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Train & Validation & Test \\
+\midrule
+Texts & 11{,}000 & 1{,}260 & 500 \\
+Positive & 6{,}416 & 735 & 208 \\
+Neutral & 1{,}148 & 131 & 88 \\
+Negative & 3{,}436 & 394 & 204 \\
+Median length (tokens) & 28 & 28 & 22 \\
+Texts with a negation word (\%) & \NegTrain & \NegValid & \NegTest \\
+Tokens unseen in training (\%) & -- & \OovValid & \OovTest \\
+Texts also in training & -- & 14 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Class Imbalance}
+Positive texts outnumber neutral texts by \ImbRatio{} to 1 in training. Imbalance of this kind lets a classifier score well on accuracy while it neglects the rare class~\cite{he2009imbalanced}, and it shapes our choice of metric in Section~\ref{sec:metrics}.
+
+\subsection{Shift Between Training and Test}
+The validation split mirrors training, but the test split does not (Fig.~\ref{fig:eda}). Neutral texts rise from 10\% to 18\% and positive texts fall from 58\% to 42\%. A chi-squared test rejects equal class proportions for training and test ($p = \ShiftTest$) and finds no difference for training and validation ($p = \ShiftValid$). Text length shifts too: the median positive text has \LenPosTrain{} tokens in training and \LenPosTest{} in test. Moreno-Torres et al.~\cite{morenotorres2012shift} call the change in class proportions prior probability shift. It warns us to expect test scores below validation scores.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{eda.pdf}
+\caption{Class proportions per split (left) and text length by class in training and test (right). Boxes span the quartiles; outliers are omitted.}
+\label{fig:eda}
+\end{figure*}
+
+\subsection{Vocabulary per Class}
+We ranked words by log-odds ratio with a Dirichlet prior~\cite{monroe2008fightin}. Positive texts feature restaurant vocabulary such as \emph{enak} (tasty), \emph{tempat} (place), and \emph{makanan} (food). Neutral texts feature \emph{demokrat}, \emph{pilkada} (regional election), \emph{anies}, and \emph{pdip}, which point to coverage of the 2018 regional elections. Negative texts feature \emph{tidak} (not), \emph{marah} (angry), and \emph{kecewa} (disappointed). Topic and label are therefore entangled: a model can label a political sentence neutral without reading its tone. This agrees with the SHAP findings in~\cite{darnoto2026}.
+
+\subsection{Leakage}
+Overlap between splits inflates test scores~\cite{elangovan2021memorization}. No test text appears in training. Fourteen validation texts do, among them short phrases such as \emph{tidak menyenangkan} (unpleasant), and we left them in place to keep the official splits intact. We also considered NusaX as an external test set and rejected it. After lowercasing and removing punctuation, 287 of its 1{,}000 Indonesian texts match an SmSA text, and the NusaX authors document SmSA as their source~\cite{winata2023nusax}.

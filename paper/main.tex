@@ -1,0 +1,50 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\input{numbers}
+
+\begin{document}
+
+\title{Fine-Tuning IndoBERT for Indonesian Sentiment Analysis: A Comparison with Tuned TF-IDF Baselines Under Distribution Shift}
+
+\author{\IEEEauthorblockN{Adhyatma Chrysostomos Davu}
+\IEEEauthorblockA{\textit{School of Computing} \\
+\textit{Telkom University}\\
+Bandung, Indonesia \\
+adhyatmachrysdavu@student.telkomuniversity.ac.id}}
+
+\maketitle
+
+\begin{abstract}
+Companies in Indonesia receive more customer reviews than staff can read, and automatic sentiment analysis can sort them. We compare IndoBERT, a Transformer pre-trained on Indonesian text, with TF-IDF baselines on SmSA, a public corpus labelled positive, neutral, or negative. We tune both model families on the validation split and evaluate with macro-F1, because neutral texts make up only 10\% of the training data. Over five random seeds, IndoBERT reaches \BertF{} $\pm$ \BertSdF\% macro-F1 on the test set; tuned logistic regression reaches \LrF\%. The gap for the selected model is \Diff{} points (95\% bootstrap interval \DiffLo{} to \DiffHi). Exploratory analysis shows that class proportions and text length in the test split differ from training, and most of the gap appears under this shift: on validation data the models are about five points apart. IndoBERT recalls \BertNeutralRe\% of neutral texts and logistic regression \LrNeutralRe\%. Contrary to our expectation, negation words do not lower the overall accuracy of logistic regression. We wrap the selected model in a web API with calibrated confidence and report its cost: about 70 times the CPU latency of the baseline.
+\end{abstract}
+
+\begin{IEEEkeywords}
+sentiment analysis, Indonesian language, IndoBERT, fine-tuning, TF-IDF, macro-F1, distribution shift
+\end{IEEEkeywords}
+
+\section{Introduction}
+Indonesian customers leave reviews on marketplaces, travel sites, and social media in volumes that no support team can read in full. Sentiment analysis assigns each text a polarity~\cite{pang2008opinion}, so a company can route complaints and track satisfaction. Informal spelling, regional vocabulary, and scarce labelled data make the task harder for Indonesian than for English~\cite{aji2022one}.
+
+Two families of methods dominate. Linear classifiers on TF-IDF features train in seconds and run on any machine. Pre-trained Transformers such as IndoBERT~\cite{wilie2020indonlu} model word order and context at a much higher cost. Published comparisons for Indonesian disagree about the size of the benefit, and one recent study found a linear SVM ahead of IndoBERT~\cite{zahra2026benchmarking}. Differences in tuning effort, metric, and data split make such results hard to reconcile.
+
+We run a controlled comparison on SmSA~\cite{purwarianti2019}, the sentiment task of the IndoNLU benchmark. This paper makes four contributions:
+\begin{itemize}
+\item an exploratory analysis that documents a shift in class proportions and text length between the training and test splits, and an overlap that rules out NusaX as an independent test set;
+\item a comparison in which baselines and IndoBERT are tuned on the same validation data, with five seeds, confidence intervals, and a paired significance test;
+\item a reasoned choice of evaluation metrics for three-class sentiment with imbalanced labels;
+\item an analysis of negation, input format, calibration, and cost, together with a working API.
+\end{itemize}
+
+\input{sections/related}
+\input{sections/data}
+\input{sections/method}
+\input{sections/results}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

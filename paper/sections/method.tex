@@ -1,0 +1,65 @@
+\section{Method}
+
+\subsection{TF-IDF Baselines}
+Bag-of-words features with a linear classifier have served sentiment analysis since the work of Pang et al.~\cite{pang2002thumbs}, and bigrams help on this task~\cite{wang2012baselines}. We weight term $t$ in document $d$ as
+\begin{equation}
+w_{t,d} = \bigl(1+\ln \mathrm{tf}_{t,d}\bigr)\left(\ln\frac{1+N}{1+\mathrm{df}_t}+1\right),
+\end{equation}
+followed by $\ell_2$ normalization~\cite{salton1988}, where $N$ is the number of training texts and $\mathrm{df}_t$ the number that contain $t$. Multinomial logistic regression maps the vector $\mathbf{x}$ to class probabilities:
+\begin{equation}
+P(y=k\mid\mathbf{x}) = \frac{\exp(\mathbf{w}_k^\top\mathbf{x}+b_k)}{\sum_{j=1}^{3}\exp(\mathbf{w}_j^\top\mathbf{x}+b_j)}.
+\end{equation}
+
+We report two versions. The \emph{default} version uses unigrams and the default scikit-learn settings~\cite{pedregosa2011sklearn}. The \emph{tuned} version searches three feature sets (word unigrams; word unigrams and bigrams; those plus character 2--5-grams), six values of the inverse regularization strength $C$ from 1 to 300, and balanced or uniform class weights. Multinomial Naive Bayes and a linear SVM use the same feature sets and the same selection rule. A majority-class predictor gives the floor.
+
+\subsection{Fine-Tuning IndoBERT}
+IndoBERT follows the BERT architecture~\cite{devlin2019bert}, a stack of Transformer encoder layers~\cite{vaswani2017attention}. Pre-training on about 23~GB of Indonesian text~\cite{wilie2020indonlu} gives it general knowledge of the language before it sees a sentiment label, the transfer recipe that ULMFiT popularized~\cite{howard2018ulmfit}. We load \texttt{indobenchmark/indobert-base-p1} (124.4 million parameters) through the Transformers library~\cite{wolf2020transformers}, add a three-way linear layer on the pooled output, and update all weights in PyTorch~\cite{paszke2019pytorch}.
+
+Table~\ref{tab:hyper} lists the settings, which follow common advice for BERT fine-tuning~\cite{sun2019finetune,mosbach2021stability}. We minimize unweighted cross-entropy with AdamW~\cite{loshchilov2019adamw}. After each epoch we compute validation macro-F1, and we keep the weights from the best epoch.
+
+\begin{table}[t]
+\caption{IndoBERT Fine-Tuning Settings}
+\label{tab:hyper}
+\centering
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Maximum length & 128 word pieces \\
+Batch size & 32 \\
+Epochs & 4 \\
+Learning rate & \{1, 2, 4\} $\times 10^{-5}$, selected: \BestLR \\
+Schedule & 10\% linear warm-up, linear decay \\
+Weight decay & 0.01 (none on bias, LayerNorm) \\
+Gradient clipping & 1.0 \\
+Precision & 16-bit automatic mixed precision \\
+Seeds & 42, 7, 13, 21, 100 \\
+GPU & NVIDIA RTX 4050 Laptop, 6~GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selection Protocol}
+Validation macro-F1 decides each choice: baseline features and regularization, learning rate, epoch, and the single model used for error analysis and deployment. The test set plays no part in selection. BERT fine-tuning results vary with the random seed~\cite{dodge2020finetuning}, so we search the learning rate with one seed, retrain with four more, and report the mean and standard deviation over the five runs.
+
+\section{Evaluation Metrics}
+\label{sec:metrics}
+
+\subsection{Primary Metric}
+We choose macro-F1. With $P_k$ and $R_k$ the precision and recall of class $k$,
+\begin{equation}
+\text{macro-F1} = \frac{1}{3}\sum_{k=1}^{3}\frac{2P_kR_k}{P_k+R_k}.
+\end{equation}
+Three reasons support the choice. The unweighted mean gives the small neutral class the same influence as the positive class~\cite{sokolova2009}. The F1 of each class penalizes both missed and spurious predictions. IndoNLU uses F1 as well, which allows comparison with Table~\ref{tab:prior}. Two formulas circulate under the name macro-F1, and they can rank classifiers differently~\cite{opitz2019macro}; ours averages the per-class F1 scores. Opitz~\cite{opitz2024closer} recommends stating the formula and arguing for the metric, which we do here.
+
+\subsection{Secondary Metrics}
+\emph{Macro-recall}, also called balanced accuracy~\cite{brodersen2010}, was the primary measure in SemEval-2017 Task~4 because it resists class imbalance~\cite{rosenthal2017semeval}. It does not depend on class proportions, which matters given the shift in Section~\ref{sec:eda}. The \emph{Matthews correlation coefficient} (MCC) summarizes the whole confusion matrix and equals zero for a majority-class predictor; Chicco and Jurman~\cite{chicco2020mcc} favor it over accuracy and F1 in the binary case. We add \emph{accuracy} for readers who want the plain share of correct answers.
+
+\subsection{Confidence and Significance}
+The service in Section~\ref{sec:api} returns a confidence value, so we measure its expected calibration error (ECE)~\cite{guo2017calibration} over ten equal-width bins $B_m$:
+\begin{equation}
+\mathrm{ECE} = \sum_{m=1}^{10}\frac{|B_m|}{n}\bigl|\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\bigr|.
+\end{equation}
+We also fit a temperature $T$ on validation data, which rescales confidence and leaves the predicted labels unchanged~\cite{guo2017calibration}.
+
+With 500 test texts, small gaps can arise by chance~\cite{dror2018hitchhiker}. We compute 95\% confidence intervals from 10{,}000 paired bootstrap resamples~\cite{bergkirkpatrick2012} and run the exact McNemar test~\cite{mcnemar1947}, which Dietterich~\cite{dietterich1998} recommends for comparing two classifiers trained once.

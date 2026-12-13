@@ -1,0 +1,12 @@
+torch
+transformers
+scikit-learn
+pandas
+matplotlib
+scipy
+fastapi
+uvicorn
+httpx
+pytest
+ipykernel
+nbconvert

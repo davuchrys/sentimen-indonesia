@@ -1,0 +1,1317 @@
+{
+ "env": {
+  "python": "3.12.0",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "sklearn": "1.10.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "config": {
+  "model": "indobenchmark/indobert-base-p1",
+  "max_len": 128,
+  "batch_size": 32,
+  "epochs": 4,
+  "lr_grid": [
+   1e-05,
+   2e-05,
+   4e-05
+  ],
+  "seeds": [
+   42,
+   7,
+   13,
+   21,
+   100
+  ]
+ },
+ "data": [
+  {
+   "split": "train",
+   "n": 11000,
+   "positive": 6416,
+   "neutral": 1148,
+   "negative": 3436,
+   "positive_%": 58.3,
+   "neutral_%": 10.4,
+   "negative_%": 31.2,
+   "median_tokens": 28.0,
+   "duplicates": 67,
+   "also_in_train": 0
+  },
+  {
+   "split": "valid",
+   "n": 1260,
+   "positive": 735,
+   "neutral": 131,
+   "negative": 394,
+   "positive_%": 58.3,
+   "neutral_%": 10.4,
+   "negative_%": 31.3,
+   "median_tokens": 28.0,
+   "duplicates": 0,
+   "also_in_train": 14
+  },
+  {
+   "split": "test",
+   "n": 500,
+   "positive": 208,
+   "neutral": 88,
+   "negative": 204,
+   "positive_%": 41.6,
+   "neutral_%": 17.6,
+   "negative_%": 40.8,
+   "median_tokens": 22.0,
+   "duplicates": 0,
+   "also_in_train": 0
+  }
+ ],
+ "eda": {
+  "shift_p": {
+   "valid": 0.9989471790486455,
+   "test": 9.89737671190422e-14
+  },
+  "imbalance_ratio_train": 5.588850174216028,
+  "median_len": {
+   "train": {
+    "negative": 19.0,
+    "neutral": 12.0,
+    "positive": 39.0
+   },
+   "valid": {
+    "negative": 18.0,
+    "neutral": 13.0,
+    "positive": 37.0
+   },
+   "test": {
+    "negative": 25.0,
+    "neutral": 17.0,
+    "positive": 21.0
+   }
+  },
+  "distinct_words": {
+   "positive": [
+    "enak",
+    "tempat",
+    "makanan",
+    "nya",
+    "makan",
+    "bandung",
+    "menu",
+    "cukup",
+    "dan",
+    "sini",
+    "juga",
+    "suasana"
+   ],
+   "neutral": [
+    "demokrat",
+    "2018",
+    "pilkada",
+    "anies",
+    "pdip",
+    "partai",
+    "menteri",
+    "ridwan",
+    "kamil",
+    "baswedan",
+    "ketua",
+    "minimal"
+   ],
+   "negative": [
+    "tidak",
+    "saja",
+    "itu",
+    "orang",
+    "sudah",
+    "apa",
+    "mau",
+    "marah",
+    "dia",
+    "kecewa",
+    "ya",
+    "kok"
+   ]
+  },
+  "negation_pct": {
+   "train": {
+    "all": 40.39090909090909,
+    "negative": 54.103608847497085,
+    "neutral": 13.67595818815331,
+    "positive": 37.827306733167084
+   },
+   "valid": {
+    "all": 40.95238095238095,
+    "negative": 53.045685279187815,
+    "neutral": 21.374045801526716,
+    "positive": 37.95918367346939
+   },
+   "test": {
+    "all": 46.400000000000006,
+    "negative": 76.47058823529412,
+    "neutral": 26.136363636363637,
+    "positive": 25.48076923076923
+   }
+  },
+  "vocab_train": 17274,
+  "oov_token_pct": {
+   "valid": 2.793173462108325,
+   "test": 5.41578995517336
+  }
+ },
+ "best_nb": {
+  "model": "nb",
+  "features": "word12+char",
+  "param": 0.003,
+  "valid_macro_f1": 0.8373865596206301
+ },
+ "best_svm": {
+  "model": "svm",
+  "features": "word12",
+  "param": 3,
+  "valid_macro_f1": 0.8614982327246691
+ },
+ "baseline": {
+  "best": {
+   "features": "word12",
+   "C": 30,
+   "class_weight": "none",
+   "valid_macro_f1": 0.8629574253
+  },
+  "train_seconds": 3.6802966594696045,
+  "n_features": 153820,
+  "valid": {
+   "lr_default": {
+    "macro_f1": 0.8351209923387012,
+    "macro_precision": 0.8669546384817232,
+    "macro_recall": 0.8135745131288976,
+    "accuracy": 0.8746031746031746,
+    "weighted_f1": 0.8731706074320327,
+    "mcc": 0.7697826133899185
+   },
+   "lr_tuned": {
+    "macro_f1": 0.8629574253121534,
+    "macro_precision": 0.8973020274123454,
+    "macro_recall": 0.8391311415358048,
+    "accuracy": 0.9007936507936508,
+    "weighted_f1": 0.8990646432848275,
+    "mcc": 0.8174755088514072
+   }
+  },
+  "test": {
+   "majority": {
+    "macro_f1": 0.19585687382297554,
+    "macro_precision": 0.13866666666666666,
+    "macro_recall": 0.3333333333333333,
+    "accuracy": 0.416,
+    "weighted_f1": 0.24442937853107347,
+    "mcc": 0.0
+   },
+   "lr_default": {
+    "macro_f1": 0.6679165117865384,
+    "macro_precision": 0.7709099094573956,
+    "macro_recall": 0.6542175145116321,
+    "accuracy": 0.73,
+    "weighted_f1": 0.714250299492079,
+    "mcc": 0.5753546183129706
+   },
+   "nb": {
+    "macro_f1": 0.6440453885872212,
+    "macro_precision": 0.6933715642100178,
+    "macro_recall": 0.6420226015814251,
+    "accuracy": 0.69,
+    "weighted_f1": 0.674342134781338,
+    "mcc": 0.5228389966691539
+   },
+   "svm": {
+    "macro_f1": 0.7318769641121681,
+    "macro_precision": 0.790504854368932,
+    "macro_recall": 0.7208081950729008,
+    "accuracy": 0.802,
+    "weighted_f1": 0.7865806890974484,
+    "mcc": 0.6848209860367753
+   },
+   "lr_tuned": {
+    "macro_f1": 0.7166341785330951,
+    "macro_precision": 0.8058844628163743,
+    "macro_recall": 0.7056252570958453,
+    "accuracy": 0.794,
+    "weighted_f1": 0.7744666224455304,
+    "mcc": 0.6721874828511831
+   }
+  }
+ },
+ "top_words": {
+  "positive": [
+   "enak",
+   "nya",
+   "tempat",
+   "mantap",
+   "bandung",
+   "cinta",
+   "banget",
+   "bagus",
+   "dan",
+   "menu",
+   "dengan",
+   "sini"
+  ],
+  "neutral": [
+   "demokrat",
+   "minimal",
+   "2018",
+   "pilkada",
+   "baswedan",
+   "novanto",
+   "setya",
+   "kamil",
+   "indomie",
+   "ridwan",
+   "pilgub",
+   "mohon"
+  ],
+  "negative": [
+   "tidak",
+   "saja",
+   "kurang",
+   "itu",
+   "mahal",
+   "kotor",
+   "macet",
+   "indosat",
+   "malah",
+   "orang",
+   "agama",
+   "anjing"
+  ]
+ },
+ "data_tokens": {
+  "p50": 33.0,
+  "p99": 89.0,
+  "max": 132,
+  "truncated_pct": 0.00909090909090909
+ },
+ "indobert": {
+  "best_lr": 2e-05,
+  "best_seed": 42,
+  "lr_search": [
+   {
+    "lr": 1e-05,
+    "valid_macro_f1": 0.9198562857299671
+   },
+   {
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9209683256174696
+   },
+   {
+    "lr": 4e-05,
+    "valid_macro_f1": 0.9172678492915916
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 42,
+    "valid_macro_f1": 0.9209683256174696,
+    "test_macro_f1": 0.8889358703312191,
+    "test_macro_precision": 0.9215462143559489,
+    "test_macro_recall": 0.8714406508524156,
+    "test_accuracy": 0.916,
+    "test_weighted_f1": 0.9124020028930678,
+    "test_mcc": 0.8673377001462531,
+    "minutes": 6.67344518105189
+   },
+   {
+    "seed": 7,
+    "valid_macro_f1": 0.9123347406595488,
+    "test_macro_f1": 0.8749458269037594,
+    "test_macro_precision": 0.9036045845963908,
+    "test_macro_recall": 0.8596085287261758,
+    "test_accuracy": 0.904,
+    "test_weighted_f1": 0.9006601412907969,
+    "test_mcc": 0.848762837662685,
+    "minutes": 6.707685454686483
+   },
+   {
+    "seed": 13,
+    "valid_macro_f1": 0.9123837893446384,
+    "test_macro_f1": 0.8952021361634097,
+    "test_macro_precision": 0.9132371540446522,
+    "test_macro_recall": 0.8833556149732621,
+    "test_accuracy": 0.92,
+    "test_weighted_f1": 0.9176094290525028,
+    "test_mcc": 0.8728282535527465,
+    "minutes": 6.754164981842041
+   },
+   {
+    "seed": 21,
+    "valid_macro_f1": 0.9144326463061524,
+    "test_macro_f1": 0.8970562421914527,
+    "test_macro_precision": 0.927379624420169,
+    "test_macro_recall": 0.8800047991224463,
+    "test_accuracy": 0.924,
+    "test_weighted_f1": 0.9205327881547564,
+    "test_mcc": 0.8796292474871875,
+    "minutes": 6.699194065729777
+   },
+   {
+    "seed": 100,
+    "valid_macro_f1": 0.9157483736045501,
+    "test_macro_f1": 0.8997317968695541,
+    "test_macro_precision": 0.9220779220779222,
+    "test_macro_recall": 0.8855095068330363,
+    "test_accuracy": 0.92,
+    "test_weighted_f1": 0.9178497582515031,
+    "test_mcc": 0.872945391202488,
+    "minutes": 6.697948527336121
+   }
+  ],
+  "runs": [
+   {
+    "seed": 42,
+    "lr": 1e-05,
+    "valid_macro_f1": 0.9198562857299671,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.3374593386123347,
+      "valid_loss": 0.21179252862930298,
+      "valid_macro_f1": 0.8931383917939483
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.12921534192770026,
+      "valid_loss": 0.1732192486524582,
+      "valid_macro_f1": 0.9164385268648889
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.08212806168824521,
+      "valid_loss": 0.21353799104690552,
+      "valid_macro_f1": 0.9198562857299671
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.05018196561066488,
+      "valid_loss": 0.22991138696670532,
+      "valid_macro_f1": 0.9170561821364208
+     }
+    ],
+    "seconds": 443.98399353027344
+   },
+   {
+    "seed": 42,
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9209683256174696,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.304449304765047,
+      "valid_loss": 0.2063012570142746,
+      "valid_macro_f1": 0.8974267968056787
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.1190632963553071,
+      "valid_loss": 0.17288687825202942,
+      "valid_macro_f1": 0.9209683256174696
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.060348074768160925,
+      "valid_loss": 0.24177713692188263,
+      "valid_macro_f1": 0.9094485802706828
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.027990456482870667,
+      "valid_loss": 0.2593386471271515,
+      "valid_macro_f1": 0.907793766212833
+     }
+    ],
+    "seconds": 400.4067108631134
+   },
+   {
+    "seed": 42,
+    "lr": 4e-05,
+    "valid_macro_f1": 0.9172678492915916,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.29139536321379766,
+      "valid_loss": 0.22121579945087433,
+      "valid_macro_f1": 0.8990286551712706
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.1274714417279113,
+      "valid_loss": 0.19643758237361908,
+      "valid_macro_f1": 0.9103515254238134
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.057931161030780436,
+      "valid_loss": 0.2413337081670761,
+      "valid_macro_f1": 0.9126291372538248
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.018831586920071478,
+      "valid_loss": 0.2690838873386383,
+      "valid_macro_f1": 0.9172678492915916
+     }
+    ],
+    "seconds": 395.69544076919556
+   },
+   {
+    "seed": 7,
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9123347406595488,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.31411143868815067,
+      "valid_loss": 0.20757044851779938,
+      "valid_macro_f1": 0.8981826631890177
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.12221645676465921,
+      "valid_loss": 0.2238551527261734,
+      "valid_macro_f1": 0.9123347406595488
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.058250877429557923,
+      "valid_loss": 0.2629883289337158,
+      "valid_macro_f1": 0.8965642789095046
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.02575928032727165,
+      "valid_loss": 0.292336106300354,
+      "valid_macro_f1": 0.9063639968776073
+     }
+    ],
+    "seconds": 402.46112728118896
+   },
+   {
+    "seed": 13,
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9123837893446384,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.3131801382920077,
+      "valid_loss": 0.1793699562549591,
+      "valid_macro_f1": 0.9123837893446384
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.13058134255021117,
+      "valid_loss": 0.21560901403427124,
+      "valid_macro_f1": 0.9119627789261626
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.06492674017195092,
+      "valid_loss": 0.23764823377132416,
+      "valid_macro_f1": 0.9118678586423865
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.02655329519908518,
+      "valid_loss": 0.2722245752811432,
+      "valid_macro_f1": 0.9051921615822197
+     }
+    ],
+    "seconds": 405.24989891052246
+   },
+   {
+    "seed": 21,
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9144326463061524,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.3247020647774429,
+      "valid_loss": 0.17544032633304596,
+      "valid_macro_f1": 0.9083289889014435
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.12264716266762725,
+      "valid_loss": 0.18366731703281403,
+      "valid_macro_f1": 0.9114445788072771
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.057539020123523334,
+      "valid_loss": 0.23864684998989105,
+      "valid_macro_f1": 0.9144326463061524
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.024282818876726682,
+      "valid_loss": 0.2744821310043335,
+      "valid_macro_f1": 0.9142735249472906
+     }
+    ],
+    "seconds": 401.9516439437866
+   },
+   {
+    "seed": 100,
+    "lr": 2e-05,
+    "valid_macro_f1": 0.9157483736045501,
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.3116048534595689,
+      "valid_loss": 0.18836085498332977,
+      "valid_macro_f1": 0.9128161456339267
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.12352725756787804,
+      "valid_loss": 0.2417377233505249,
+      "valid_macro_f1": 0.8993429144702146
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.0629504911363298,
+      "valid_loss": 0.23644472658634186,
+      "valid_macro_f1": 0.9117881282647696
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.028201485594171426,
+      "valid_loss": 0.25974830985069275,
+      "valid_macro_f1": 0.9157483736045501
+     }
+    ],
+    "seconds": 401.87691164016724
+   }
+  ],
+  "mean": {
+   "macro_f1": 0.8911743744918791,
+   "macro_precision": 0.9175690998990167,
+   "macro_recall": 0.8759838201014674,
+   "accuracy": 0.9168000000000001,
+   "weighted_f1": 0.9138108239285254,
+   "mcc": 0.868300686010272
+  },
+  "std": {
+   "macro_f1": 0.009904864551888477,
+   "macro_precision": 0.009302778492835846,
+   "macro_recall": 0.01060708364818282,
+   "accuracy": 0.007694153624668545,
+   "weighted_f1": 0.007919160703006436,
+   "mcc": 0.011758649147947752
+  },
+  "selected": {
+   "macro_f1": 0.8889358703312191,
+   "macro_precision": 0.9215462143559489,
+   "macro_recall": 0.8714406508524156,
+   "accuracy": 0.916,
+   "weighted_f1": 0.9124020028930678,
+   "mcc": 0.8673377001462531
+  }
+ },
+ "per_class": {
+  "lr_tuned": {
+   "positive": {
+    "precision": 0.8301886792452831,
+    "recall": 0.8461538461538461,
+    "f1-score": 0.8380952380952381,
+    "support": 208.0
+   },
+   "neutral": {
+    "precision": 0.8285714285714286,
+    "recall": 0.32954545454545453,
+    "f1-score": 0.4715447154471545,
+    "support": 88.0
+   },
+   "negative": {
+    "precision": 0.758893280632411,
+    "recall": 0.9411764705882353,
+    "f1-score": 0.8402625820568927,
+    "support": 204.0
+   },
+   "accuracy": 0.794,
+   "macro avg": {
+    "precision": 0.8058844628163743,
+    "recall": 0.7056252570958453,
+    "f1-score": 0.7166341785330951,
+    "support": 500.0
+   },
+   "weighted avg": {
+    "precision": 0.8008155204926329,
+    "recall": 0.794,
+    "f1-score": 0.7744666224455304,
+    "support": 500.0
+   }
+  },
+  "indobert": {
+   "positive": {
+    "precision": 0.9333333333333333,
+    "recall": 0.9423076923076923,
+    "f1-score": 0.937799043062201,
+    "support": 208.0
+   },
+   "neutral": {
+    "precision": 0.9375,
+    "recall": 0.6818181818181818,
+    "f1-score": 0.7894736842105263,
+    "support": 88.0
+   },
+   "negative": {
+    "precision": 0.8938053097345132,
+    "recall": 0.9901960784313726,
+    "f1-score": 0.9395348837209302,
+    "support": 204.0
+   },
+   "accuracy": 0.916,
+   "macro avg": {
+    "precision": 0.9215462143559489,
+    "recall": 0.8714406508524156,
+    "f1-score": 0.8889358703312191,
+    "support": 500.0
+   },
+   "weighted avg": {
+    "precision": 0.917939233038348,
+    "recall": 0.916,
+    "f1-score": 0.9124020028930678,
+    "support": 500.0
+   }
+  }
+ },
+ "confusion": {
+  "lr_tuned": [
+   [
+    176,
+    4,
+    28
+   ],
+   [
+    26,
+    29,
+    33
+   ],
+   [
+    10,
+    2,
+    192
+   ]
+  ],
+  "indobert": [
+   [
+    196,
+    4,
+    8
+   ],
+   [
+    12,
+    60,
+    16
+   ],
+   [
+    2,
+    0,
+    202
+   ]
+  ]
+ },
+ "significance": {
+  "lr_ci": [
+   0.6670077854549249,
+   0.7609765940916619
+  ],
+  "bert_ci": [
+   0.8540748770954428,
+   0.9199707428983723
+  ],
+  "diff": 0.17230169179812405,
+  "diff_ci": [
+   0.12916684546482413,
+   0.21856750119545587
+  ],
+  "mcnemar": {
+   "only_first": 6,
+   "only_second": 67,
+   "p": 3.947260651543665e-14
+  },
+  "mcnemar_all_seeds": {
+   "42": {
+    "only_first": 6,
+    "only_second": 67,
+    "p": 3.947260651543665e-14
+   },
+   "7": {
+    "only_first": 12,
+    "only_second": 67,
+    "p": 2.048841172810755e-10
+   },
+   "13": {
+    "only_first": 8,
+    "only_second": 71,
+    "p": 9.691123017072029e-14
+   },
+   "21": {
+    "only_first": 9,
+    "only_second": 74,
+    "p": 7.707195762739296e-14
+   },
+   "100": {
+    "only_first": 12,
+    "only_second": 75,
+    "p": 2.7135450099873087e-12
+   }
+  }
+ },
+ "negation": [
+  {
+   "subset": "with negation",
+   "n": 232,
+   "lr_acc": 0.8620689655172413,
+   "bert_acc": 0.9353448275862069,
+   "bert_acc_seed_mean": 0.9327586206896552
+  },
+  {
+   "subset": "without negation",
+   "n": 268,
+   "lr_acc": 0.7350746268656716,
+   "bert_acc": 0.8992537313432836,
+   "bert_acc_seed_mean": 0.9029850746268657
+  },
+  {
+   "subset": "negation & true positive",
+   "n": 53,
+   "lr_acc": 0.7735849056603774,
+   "bert_acc": 0.8867924528301887,
+   "bert_acc_seed_mean": 0.8981132075471698
+  },
+  {
+   "subset": "negation & true neutral",
+   "n": 23,
+   "lr_acc": 0.391304347826087,
+   "bert_acc": 0.6521739130434783,
+   "bert_acc_seed_mean": 0.6347826086956522
+  },
+  {
+   "subset": "negation & true negative",
+   "n": 156,
+   "lr_acc": 0.9615384615384616,
+   "bert_acc": 0.9935897435897436,
+   "bert_acc_seed_mean": 0.9884615384615385
+  }
+ ],
+ "raw_changed_pct": 99.6,
+ "raw_format": {
+  "lr_tuned": {
+   "original": {
+    "macro_f1": 0.7166341785330951,
+    "macro_precision": 0.8058844628163743,
+    "macro_recall": 0.7056252570958453,
+    "accuracy": 0.794,
+    "weighted_f1": 0.7744666224455304,
+    "mcc": 0.6721874828511831
+   },
+   "raw": {
+    "macro_f1": 0.7391541126283484,
+    "macro_precision": 0.8133860816120123,
+    "macro_recall": 0.7245332282096988,
+    "accuracy": 0.804,
+    "weighted_f1": 0.7892214271201623,
+    "mcc": 0.6881378180228227
+   }
+  },
+  "indobert": {
+   "original": {
+    "macro_f1": 0.8889358703312191,
+    "macro_precision": 0.9215462143559489,
+    "macro_recall": 0.8714406508524156,
+    "accuracy": 0.916,
+    "weighted_f1": 0.9124020028930678,
+    "mcc": 0.8673377001462531
+   },
+   "raw": {
+    "macro_f1": 0.8956791270744758,
+    "macro_precision": 0.925168980478715,
+    "macro_recall": 0.8790164084281731,
+    "accuracy": 0.92,
+    "weighted_f1": 0.9170445182724253,
+    "mcc": 0.8737209546892859
+   }
+  }
+ },
+ "probes": {
+  "n": 20,
+  "lr_correct": 11,
+  "bert_correct": 19,
+  "rows": [
+   {
+    "text": "nggak jelek kok",
+    "true": "positive",
+    "lr": "negative",
+    "indobert": "positive",
+    "indobert_conf": 0.9869999885559082
+   },
+   {
+    "text": "tidak mengecewakan sama sekali",
+    "true": "positive",
+    "lr": "negative",
+    "indobert": "positive",
+    "indobert_conf": 0.9940000176429749
+   },
+   {
+    "text": "makanannya enak",
+    "true": "positive",
+    "lr": "positive",
+    "indobert": "positive",
+    "indobert_conf": 0.9959999918937683
+   },
+   {
+    "text": "pelayanannya cepat banget, mantap!",
+    "true": "positive",
+    "lr": "positive",
+    "indobert": "positive",
+    "indobert_conf": 0.996999979019165
+   },
+   {
+    "text": "tidak ada yang perlu dikeluhkan",
+    "true": "positive",
+    "lr": "negative",
+    "indobert": "positive",
+    "indobert_conf": 0.6650000214576721
+   },
+   {
+    "text": "kirain bakal mahal, ternyata murah dan enak",
+    "true": "positive",
+    "lr": "positive",
+    "indobert": "positive",
+    "indobert_conf": 0.9829999804496765
+   },
+   {
+    "text": "tempatnya kecil tapi nyaman",
+    "true": "positive",
+    "lr": "negative",
+    "indobert": "positive",
+    "indobert_conf": 0.9639999866485596
+   },
+   {
+    "text": "makanannya tidak enak",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.9959999918937683
+   },
+   {
+    "text": "udah nunggu 2 jam, makanannya dingin",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.6209999918937683
+   },
+   {
+    "text": "kurang bersih dan pelayanannya lambat",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.9919999837875366
+   },
+   {
+    "text": "tempatnya bagus tapi pelayanannya mengecewakan",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.9919999837875366
+   },
+   {
+    "text": "bukan tempat yang nyaman",
+    "true": "negative",
+    "lr": "positive",
+    "indobert": "negative",
+    "indobert_conf": 0.9919999837875366
+   },
+   {
+    "text": "tidak sebagus yang saya harapkan",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.9810000061988831
+   },
+   {
+    "text": "jangan beli di sini, kapok",
+    "true": "negative",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.9950000047683716
+   },
+   {
+    "text": "nggak mau balik lagi ke sini",
+    "true": "negative",
+    "lr": "positive",
+    "indobert": "negative",
+    "indobert_conf": 0.9580000042915344
+   },
+   {
+    "text": "tokonya buka jam 9 pagi",
+    "true": "neutral",
+    "lr": "neutral",
+    "indobert": "neutral",
+    "indobert_conf": 0.9589999914169312
+   },
+   {
+    "text": "rapat akan diadakan hari senin di jakarta",
+    "true": "neutral",
+    "lr": "neutral",
+    "indobert": "neutral",
+    "indobert_conf": 0.9980000257492065
+   },
+   {
+    "text": "pesanan dikirim dari gudang bandung",
+    "true": "neutral",
+    "lr": "negative",
+    "indobert": "neutral",
+    "indobert_conf": 0.996999979019165
+   },
+   {
+    "text": "toko ini tidak buka pada hari minggu",
+    "true": "neutral",
+    "lr": "negative",
+    "indobert": "negative",
+    "indobert_conf": 0.6480000019073486
+   },
+   {
+    "text": "harga tiketnya 50 ribu per orang",
+    "true": "neutral",
+    "lr": "positive",
+    "indobert": "neutral",
+    "indobert_conf": 0.9240000247955322
+   }
+  ]
+ },
+ "calibration": {
+  "T": 1.125,
+  "ece_lr": 0.06379233492709122,
+  "ece_bert": 0.03244209146499637,
+  "ece_bert_T": 0.021315631508827246,
+  "conf_bert": 0.9484421610832214,
+  "conf_bert_T": 0.9373157024383545,
+  "conf_when_wrong": 0.7433222532272339,
+  "conf_when_wrong_T": 0.721197247505188
+ },
+ "efficiency": {
+  "lr_cpu": {
+   "p50_ms": 0.545449998753611,
+   "p95_ms": 0.8884749946446389
+  },
+  "bert_gpu": {
+   "p50_ms": 11.039650002203416,
+   "p95_ms": 15.11737500186427
+  },
+  "bert_params_m": 124.443651,
+  "bert_size_mb": 497.798148,
+  "lr_size_mb": 7.799778,
+  "bert_train_minutes_mean": 6.706487642129263,
+  "lr_train_seconds": 3.6802966594696045,
+  "bert_cpu": {
+   "p50_ms": 39.863350000814535,
+   "p95_ms": 59.972290000587236
+  }
+ },
+ "errors": [
+  {
+   "text": "bisa memilih penerbangan . selain itu , cukup mudah dalam bertransaksi . lengkap aplikasi nya !",
+   "label": "positive",
+   "indobert": "neutral",
+   "confidence": 0.753000020980835,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "temen gue telepon genggam nya xiaomi yang 2 juta saja masih kembali . pas gue tanya kenapa dia beli itu padahal bisa saja di beli iphone , dia jawab karena dia suka karena spek nya . melebih iphone yang lo pandang ricuh itu .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.8600000143051147,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "iya enak banget soal nya ; iya dong indomie mah teh terbaik . iya , lalu aku juga tidak suka orang yang padahal jelas-jelas dia salah dan harus nya minta maaf , tapi adem ayem saja sedangkan aku nya sudah menderita .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.9589999914169312,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "kalau driver go jek tidak pelayanan prima meminta bungkus acar untuk mengambil saos tambahan hilang nafsu makan saya . bravo driver go jek .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.9369999766349792,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "karena shopee bukan barang shope , dia itu tempat belanjaan aku yang paling luar biasa ! pelayanan nya oke punya , disko nya banjir !",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.7329999804496765,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "harus belanja di shopee karena shopee itu memberikan bukti pelayanan yang baik , bukan sekadar janji doang , seperti mantan itu",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.6029999852180481,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "kami bukan dalam kapasitas menentukan jangan / nyapres , mbk .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.9179999828338623,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "adab di media sosial itu jelas , kok . suka silakan like , mengikuti . tidak suka , unfoll / block , simpel . dan kita memiliki hak yang sama untuk melakukan nya .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.8370000123977661,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "kalau tidak suka gaperlu didukung mas , dukung saja yang menurut mas daus itu bisa bawa indonesia jauh lebih baik . yang penting kita harus menomorsatukan asas etika .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.5099999904632568,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "ada tiga tahap . pertama harus unlock bootloader terus pasang twrp terus robot deh xiaomi kamu tipe berapa ya ? soal nya suka beda gitu loh",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.5199999809265137,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "maaf ini oot . yang hape nya xiaomi , bisa bantu aku tidak . ini kalau aku lagi buka twit atau saya begitu suka menang . nah yang aku lingkarkan merah itu aplikasi yang menghilang begitu . ada yang tahu kenapa dan bagaimana cara menyembuhkan nya :",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.949999988079071,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "di indonesia pilihan brand smartphone kan melimpah . kalau tidak suka cara xiaomi menjalankan bisnis nya ya tinggal pilih brand lain . dibawa santai saja .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.5600000023841858,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "di pesona festival pasar terapung , ada juga permainan tradisional balogo , festival kain tradisional sasirangan , kompetisi chef hotel dan restoran terbaik , festival kuliner desa banjar , lomba hias perahu jukung , lomba fotografi , dan masih banyak lagi yang lainnya .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.9629999995231628,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "saat kunjungan ke hotel , menag banyak menerima apresiasi atas layanan haji tahun ini .",
+   "label": "positive",
+   "indobert": "neutral",
+   "confidence": 0.5389999747276306,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "gelaran jateng wow 2018 telah usai pada 31 maret lalu . dari pelaksanaan selama dua bulan penuh , kegiatan ini telah meningkatkan hunian hotel mendatangkan ribuan kunjungan wisatawan mancanegara ke jawa tengah .",
+   "label": "positive",
+   "indobert": "neutral",
+   "confidence": 0.5759999752044678,
+   "tfidf_lr": "neutral"
+  },
+  {
+   "text": "sebuah musibah baru saja menimpa kampung adat megalitikum gurusina di bajawa , flores . kebakaran hebat yang terjadi pada senin 13 / 8 sore hampir menghanguskan seluruh kampung . total 27 dari 33 rumah adat yang ada habis dilalap api bersama semua cerita dan sejarah nya .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.46399998664855957,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "tidak perlu diragukan lagi , semua orang memang membenci dia , aku pun sama .",
+   "label": "negative",
+   "indobert": "positive",
+   "confidence": 0.5490000247955322,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "sinetron di indonesia mana ada yang bagus .",
+   "label": "negative",
+   "indobert": "positive",
+   "confidence": 0.6489999890327454,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "buat indonesia apa sih yang tidak , gue rela deh kayak pahlawan zaman dulu yang sampai mengorbankan nyawa .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.9330000281333923,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "gue cuma mau dipimpin sama jokowi .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.7129999995231628,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "ayam sama kentang mcd tidak ada yang bisa mengalahkan .",
+   "label": "positive",
+   "indobert": "negative",
+   "confidence": 0.9210000038146973,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "mal terasik di bandung menurut gue pvj sih .",
+   "label": "positive",
+   "indobert": "neutral",
+   "confidence": 0.49399998784065247,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "kalau mau indonesia maju , pemimpin itu harus peka sama kebutuhan negara .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.7170000076293945,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "di indonesia lagi banyak bencana .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.9929999709129333,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "gojek fitur nya makin banyak .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.8040000200271606,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "hotel bintang 5 yang ada di bogor salah satu nya hotel salak .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.9490000009536743,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "car free hari di jalan sudirman bogor sudah tidak ada .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.5109999775886536,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "di istana bogor itu dipelihara banyak rusa tutul peninggalan penjajah kata nya sih .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.5720000267028809,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "sekarang lagi musim durian .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.6230000257492065,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "youngle nya setelah berantem sama penggemar kpop .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.9300000071525574,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "kabar tenggelam nya kami sinar bangun di danau toba sudah tidak pernah terdengar lagi .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.8759999871253967,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "tukang bubur naik haji sudah stop produksi .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.6259999871253967,
+   "tfidf_lr": "neutral"
+  },
+  {
+   "text": "kerja dari pagi sampai pagi lagi itu cuma bakal menyiksa diri sendiri . jadi tidak usah berlebihan kalau soal kerjaan .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.9779999852180481,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "perempuan yang malang itu sekarang sudah tutup usia .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.9950000047683716,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "cerita si kancil itu identik dengan kecerdikan seorang kancil menyelesai masalah yang ada di hadapan nya .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.5479999780654907,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "tidur yang cukup tiap hari nya bisa bikin badan segar .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.9860000014305115,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "baiknya orang yang dikasih kekuasaan di indonesia itu adalah orang yang paling tahu apa yang dibutuhkan sama rakyat .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.7620000243186951,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "kalau jadi pemimpin itu harus bisa adil .",
+   "label": "neutral",
+   "indobert": "negative",
+   "confidence": 0.6140000224113464,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "jadi pemimpin di indonesia itu banyak tantangan nya .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.6050000190734863,
+   "tfidf_lr": "negative"
+  },
+  {
+   "text": "di sekitar istana bogor , kita bisa kasih makan rusa langsung kalau rusa-rusa nya lagi dikeluarkan .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.5690000057220459,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "salah satu kegemaran anak remaja indonesia sekarang adalah mendengar kpop .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.656000018119812,
+   "tfidf_lr": "positive"
+  },
+  {
+   "text": "bondan winarno yang suka bilang maknyus sekarang sudah tiada .",
+   "label": "neutral",
+   "indobert": "positive",
+   "confidence": 0.9639999866485596,
+   "tfidf_lr": "negative"
+  }
+ ]
+}

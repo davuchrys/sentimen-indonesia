@@ -1,0 +1,131 @@
+\section{Results}
+
+\subsection{Overall Performance}
+Table~\ref{tab:main} gives the test scores. IndoBERT reaches \BertF{} $\pm$ \BertSdF{} macro-F1 over five seeds, with individual runs between \BertMinF{} and \BertMaxF. Tuned logistic regression, the classical model with the best validation score, reaches \LrF{} with word unigrams and bigrams (\NFeat{} features) and $C=\BestC$. The linear SVM does slightly better on the test set (\SvmF) after a slightly lower validation score (\SvmValF{} against \LrValF). Tuning matters for the baseline: logistic regression with default settings stops at \LrDF, so a comparison against that version would have overstated the benefit of IndoBERT by about five points.
+
+\begin{table*}[t]
+\caption{Test Results on SmSA (500 Texts). IndoBERT Scores Are Mean $\pm$ Standard Deviation over Five Seeds}
+\label{tab:main}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Model & Macro-F1 (\%) & Macro-precision (\%) & Macro-recall (\%) & Accuracy (\%) & MCC \\
+\midrule
+Majority class & \MajF & \MajP & \MajR & \MajA & \MajM \\
+TF-IDF + Naive Bayes & \NbF & \NbP & \NbR & \NbA & \NbM \\
+TF-IDF + logistic regression (default) & \LrDF & \LrDP & \LrDR & \LrDA & \LrDM \\
+TF-IDF + logistic regression (tuned) & \LrF & \LrP & \LrR & \LrA & \LrM \\
+TF-IDF + linear SVM & \SvmF & \SvmP & \SvmR & \SvmA & \SvmM \\
+\midrule
+IndoBERT-base, fine-tuned & \textbf{\BertF{} $\pm$ \BertSdF} & \textbf{\BertP{} $\pm$ \BertSdP} & \textbf{\BertR{} $\pm$ \BertSdR} & \textbf{\BertA{} $\pm$ \BertSdA} & \textbf{\BertM{} $\pm$ \BertSdM} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For the tests below we use the IndoBERT run with the best validation score (seed 42, test macro-F1 \BertSelF). It beats tuned logistic regression by \Diff{} points, with a 95\% bootstrap interval of [\DiffLo, \DiffHi]. The two models disagree on correctness for 73 texts: IndoBERT alone is right on \OnlyBert{} and logistic regression alone on \OnlyLr{} (McNemar $p = \McP$). The same test against each of the five runs gives $p \le \McPMax$.
+
+\subsection{Training Behavior}
+Fig.~\ref{fig:training} shows the five runs at learning rate \BestLR. In the selected run, validation loss bottoms out at epoch~2 while training loss keeps falling, a sign of overfitting. Validation macro-F1 varies by about two points across seeds and epochs. Keeping the best epoch limits the damage. The three learning rates differ by less than 0.4 points on validation, so the result does not hinge on that choice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{training.pdf}
+\caption{Loss of the selected run (left) and validation macro-F1 of all five seeds, with the selected run in blue (right).}
+\label{fig:training}
+\end{figure}
+
+\subsection{Performance per Class}
+The neutral class separates the models (Table~\ref{tab:class}, Fig.~\ref{fig:confusion}). Logistic regression finds \LrNeutralRe\% of neutral texts and scatters the others over the positive and negative classes. IndoBERT finds \BertNeutralRe\%. Both models remain weakest on this class, and 28 of the \NErr{} IndoBERT errors are neutral texts.
+
+\begin{table}[t]
+\caption{Per-Class Test Scores (\%) for Tuned Logistic Regression and the Selected IndoBERT Run}
+\label{tab:class}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{TF-IDF + LR} & \multicolumn{3}{c}{IndoBERT} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Class & P & R & F1 & P & R & F1 \\
+\midrule
+Positive & \LrPositivePr & \LrPositiveRe & \LrPositiveFo & \BertPositivePr & \BertPositiveRe & \BertPositiveFo \\
+Neutral & \LrNeutralPr & \LrNeutralRe & \LrNeutralFo & \BertNeutralPr & \BertNeutralRe & \BertNeutralFo \\
+Negative & \LrNegativePr & \LrNegativeRe & \LrNegativeFo & \BertNegativePr & \BertNegativeRe & \BertNegativeFo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{confusion.pdf}
+\caption{Test confusion matrices. Percentages are shares of the true class.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Negation}
+Negation reverses polarity, and unigram features treat the negator and the negated word as separate evidence~\cite{amalia2018negation}. We expected logistic regression to struggle on texts with a negation word. Table~\ref{tab:neg} shows the opposite: its accuracy is higher with negation (\NegAllLr\%) than without (\NoNegLr\%). The label distribution explains this result. Of the \NegAllN{} test texts with a negation word, \NegNegN{} are negative, so reading \emph{tidak} as a negative cue pays off. The cost appears in the \NegPosN{} positive texts that contain negation, where logistic regression reaches \NegPosLr\% and IndoBERT \NegPosBert\%.
+
+\begin{table}[t]
+\caption{Test Accuracy (\%) by Presence of a Negation Word. IndoBERT Is the Five-Seed Mean}
+\label{tab:neg}
+\centering
+\begin{tabular}{lrcc}
+\toprule
+Subset & $n$ & TF-IDF + LR & IndoBERT \\
+\midrule
+Without negation & \NoNegN & \NoNegLr & \NoNegBert \\
+With negation & \NegAllN & \NegAllLr & \NegAllBert \\
+\quad true positive & \NegPosN & \NegPosLr & \NegPosBert \\
+\quad true neutral & \NegNeuN & \NegNeuLr & \NegNeuBert \\
+\quad true negative & \NegNegN & \NegNegLr & \NegNegBert \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also wrote \ProbeN{} short probes in the spirit of CheckList~\cite{ribeiro2020checklist}. Logistic regression labels \ProbeLr{} of them correctly and IndoBERT \ProbeBert. Logistic regression calls \emph{nggak jelek kok} (not bad at all) negative; IndoBERT calls it positive. IndoBERT fails on \emph{toko ini tidak buka pada hari minggu} (this shop is closed on Sundays), a neutral fact that it labels negative. Kassner and Sch\"utze~\cite{kassner2020negated} likewise found that pre-trained models handle negation imperfectly. The probes illustrate behavior, and their number is too small to estimate accuracy.
+
+\subsection{Error Analysis}
+We read all \NErr{} errors of the selected run and noticed three recurring patterns. First, neutral statements about sad or pleasant events receive the polarity of the event: \emph{di indonesia lagi banyak bencana} (there are many disasters in Indonesia at the moment) is labelled negative with 0.99 confidence. Second, idiomatic praise built on negation fails, as in \emph{ayam sama kentang mcd tidak ada yang bisa mengalahkan} (nothing beats McDonald's chicken and fries). Third, some gold labels are debatable. The sentence \emph{tidur yang cukup tiap hari nya bisa bikin badan segar} (enough sleep every day keeps the body fresh) carries a neutral label, and a reader could defend positive.
+
+\subsection{Input Format, Calibration, and Cost}
+SmSA texts are pre-tokenized, whereas users type \emph{makanannya enak.} and not \emph{makanan nya enak .} We rejoined the clitic and the punctuation in the test set and scored both models again. Macro-F1 does not drop: \LrRawF{} for logistic regression and \BertRawF{} for IndoBERT, against \LrF{} and \BertSelF{} on the original format. The models can therefore accept ordinary spacing. We did not test restored capitalization or typing errors.
+
+The ECE is \EceLr{} for logistic regression and \EceBert{} for IndoBERT. Temperature scaling with $T=\TempT$ lowers the latter to \EceBertT.
+
+Table~\ref{tab:cost} compares cost. On a CPU, IndoBERT needs about \LatBertCpu~ms per text, roughly 70 times as long as logistic regression, and its weights take \SizeBert~MB against \SizeLr~MB.
+
+\begin{table}[t]
+\caption{Cost of Each Model. Latency Is the Median for One Text}
+\label{tab:cost}
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & TF-IDF + LR & IndoBERT \\
+\midrule
+Training time & \TrainLr~s & \TrainMin~min (GPU) \\
+Latency, CPU & \LatLr~ms & \LatBertCpu~ms \\
+Latency, GPU & -- & \LatBertGpu~ms \\
+Size on disk & \SizeLr~MB & \SizeBert~MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\subsection{Where the Gain Comes From}
+Logistic regression falls from \LrValF{} macro-F1 on validation to \LrF{} on test. IndoBERT falls from a five-seed mean of \BertValMean{} to \BertF. On validation, where the data resemble training, the models are about five points apart; on test the distance exceeds seventeen. Most of the advantage in Table~\ref{tab:main} therefore appears under the shift described in Section~\ref{sec:eda}. Neutral texts account for much of it. In training, political vocabulary marks the neutral class, and a word-count model that relies on such words has little to use when a neutral test sentence discusses food or travel. This explanation fits our lexical analysis, but we did not test it with a controlled experiment.
+
+\subsection{Comparison with Published Scores}
+Our mean of \BertF{} sits near the 87.73 that IndoNLU reports for the same checkpoint and below the 92.72 of IndoBERT-large~\cite{wilie2020indonlu}. Batch size, schedule, and number of seeds differ between the studies, so we do not read the difference of about 1.4 points as an improvement.
+
+\subsection{Choosing a Model in Practice}
+A team that processes large volumes on CPUs and cares about positive and negative reviews could accept logistic regression, whose F1 on those two classes is about 84. A team that needs to separate neutral text from opinion should pay for IndoBERT.
+
+\subsection{Limitations}
+The test set holds 500 texts, 88 of them neutral, which leaves wide intervals for that class. All texts come from one corpus whose political content dates from around 2018, so the scores may not carry over to newer slang or other domains. The learning rate search used one seed. The paired tests cover logistic regression and not the SVM. We evaluated only the base-size IndoBERT, and published results suggest that larger encoders would score higher.
+
+\section{Deployment as an API}
+\label{sec:api}
+We wrapped the selected model in a FastAPI service. A client sends \texttt{POST /predict} with a JSON body such as \texttt{\{"text": "..."\}}, and the service returns the label in Indonesian with its temperature-scaled confidence, for example \texttt{\{"label": "negatif", "confidence": 0.94\}}. The service rejects blank input and truncates texts beyond 128 word pieces. Automated tests cover the three example sentences, blank input, and long input.
+
+\section{Conclusion}
+We compared fine-tuned IndoBERT with tuned TF-IDF baselines on SmSA under one selection protocol. IndoBERT reaches \BertF{} $\pm$ \BertSdF{} macro-F1 and tuned logistic regression \LrF, a difference that bootstrap and McNemar tests support. The gap is about five points on validation and more than seventeen on the shifted test set, and recall on neutral texts contributes much of it. Negation, which we expected to be the main weakness of the word-count model, hurts it only on positive texts. Future work should evaluate on an independently collected corpus, test whether topic words drive the neutral errors, and distill IndoBERT into a smaller model for CPU use.
