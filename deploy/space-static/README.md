@@ -7,12 +7,14 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: Tebak sentimen kalimat Indonesia dengan IndoBERT
+short_description: Indonesian sentiment analysis with IndoBERT
 models:
 - davuchrys/indobert-smsa-sentiment
 ---
 
-Demo IndoBERT yang di-fine-tune pada SmSA (IndoNLU) untuk sentimen tiga kelas: positif, netral, negatif.
+**English:** This demo classifies Indonesian text as positive, neutral, or negative with IndoBERT fine-tuned on SmSA (IndoNLU). The int8 ONNX model runs in your browser through Transformers.js, so your text is not sent to a server. Test macro-F1 is **88.9%**, compared with **71.7%** for a tuned TF-IDF and logistic regression baseline. The interface is available in English and Indonesian.
+
+**Bahasa Indonesia:** Demo IndoBERT yang di-fine-tune pada SmSA (IndoNLU) untuk sentimen tiga kelas: positif, netral, negatif.
 
 Model berjalan di browser lewat Transformers.js memakai versi ONNX int8. Kalimat yang ditulis pengunjung tidak dikirim ke server.
 

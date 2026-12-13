@@ -38,51 +38,108 @@
   .bar { height: 100%; background: var(--accent); border-radius: 4px; }
   .pct { text-align: right; font-variant-numeric: tabular-nums; }
   a { color: var(--accent); }
+  #lang { float: right; margin: 0 0 .5rem 1rem; padding: .35rem .75rem; border: 1px solid var(--line); background: var(--card); color: inherit; font-size: .9rem; }
+  #examples small { display: block; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Sentimen Bahasa Indonesia</h1>
-  <p>Tulis ulasan atau komentar, lalu model IndoBERT menebak sentimennya: positif, netral, atau negatif.</p>
+  <button type="button" id="lang"></button>
+  <h1 data-t="title">Sentimen Bahasa Indonesia</h1>
+  <p data-t="intro"></p>
 
   <form class="card" id="form">
-    <label for="text">Kalimat</label>
-    <textarea id="text" maxlength="5000" placeholder="Contoh: Udah nunggu 2 jam, makanannya dingin."></textarea>
-    <button id="go" type="submit">Cek sentimen</button>
-    <p id="status" class="note" role="status">Saat pertama dipakai, browser mengunduh model 126 MB. Sebaiknya pakai Wi-Fi.</p>
-    <progress id="progress" max="100" value="0" aria-label="Unduhan model" hidden></progress>
+    <label for="text" data-t="field"></label>
+    <textarea id="text" lang="id" maxlength="5000"></textarea>
+    <button id="go" type="submit" data-t="go"></button>
+    <p id="status" class="note" role="status"></p>
+    <progress id="progress" max="100" value="0" hidden></progress>
   </form>
 
   <section class="card" id="result" aria-live="polite" hidden>
-    <h2>Hasil</h2>
+    <h2 data-t="result"></h2>
     <p id="label"></p>
     <div id="bars"></div>
   </section>
 
-  <h2>Contoh</h2>
+  <h2 data-t="examples"></h2>
   <div id="examples"></div>
 
   <p class="note" style="margin-top:1.5rem">
-    Model berjalan di perangkatmu, jadi kalimat yang kamu tulis tidak dikirim ke server. Versi int8 di demo ini mendapat akurasi 91,6%
-    dan macro-F1 88,9% pada data test SmSA (500 kalimat), diukur langsung di browser. Hasilnya sama dengan model asli fp32. Kelas netral paling sering keliru, terutama untuk berita sedih atau fakta yang memakai
-    kata <em>tidak</em>. Model dilatih dari
-    ulasan dan komentar, jadi curhat singkat seperti "aku ngantuk" bisa meleset. Teks di atas 128 potongan kata akan dipotong.
-    <a href="https://huggingface.co/davuchrys/indobert-smsa-sentiment" target="_blank" rel="noopener">Lihat modelnya</a> atau
-    <a href="https://github.com/davuchrys/sentimen-indonesia" target="_blank" rel="noopener">kode dan notebook training</a>.
+    <span data-t="about"></span>
+    <a href="https://huggingface.co/davuchrys/indobert-smsa-sentiment" target="_blank" rel="noopener" data-t="model"></a> ·
+    <a href="https://github.com/davuchrys/sentimen-indonesia" target="_blank" rel="noopener" data-t="code"></a>
   </p>
 </main>
 
 <script type="module">
 const MODEL = "davuchrys/indobert-smsa-sentiment";
-const LABELS = { positive: "Positif", neutral: "Netral", negative: "Negatif" };
-const EXAMPLES = ["Pelayanannya cepat banget, mantap!", "Udah nunggu 2 jam, makanannya dingin.", "Tokonya buka jam 9 pagi.",
-  "Nggak jelek kok", "Tempatnya bagus tapi pelayanannya mengecewakan"];
+const T = {
+  id: {
+    title: "Sentimen Bahasa Indonesia",
+    intro: "Tulis ulasan atau komentar, lalu model IndoBERT menebak sentimennya: positif, netral, atau negatif.",
+    field: "Kalimat", placeholder: "Contoh: Udah nunggu 2 jam, makanannya dingin.", go: "Cek sentimen",
+    result: "Hasil", examples: "Contoh", model: "Lihat modelnya", code: "Kode dan notebook training",
+    positive: "Positif", neutral: "Netral", negative: "Negatif",
+    first: "Saat pertama dipakai, browser mengunduh model 126 MB. Sebaiknya pakai Wi-Fi.",
+    empty: "Tulis dulu kalimatnya.", loading: "Memuat model...", download: "Memuat model: {}%",
+    preparing: "Menyiapkan model...", computing: "Menghitung...", progress: "Unduhan model",
+    failed: "Model gagal dimuat. Periksa koneksi internetmu, lalu coba lagi.",
+    about: "Model berjalan di perangkatmu, jadi kalimat yang kamu tulis tidak dikirim ke server. Versi int8 di demo ini mendapat " +
+      "akurasi 91,6% dan macro-F1 88,9% pada data test SmSA (500 kalimat), diukur langsung di browser. Hasilnya sama dengan model asli " +
+      "fp32. Kelas netral paling sering keliru, terutama untuk berita sedih atau fakta yang memakai kata “tidak”. Model dilatih dari " +
+      "ulasan dan komentar, jadi curhat singkat seperti “aku ngantuk” bisa meleset. Teks di atas 128 potongan kata akan dipotong.",
+  },
+  en: {
+    title: "Indonesian Sentiment Analysis",
+    intro: "Enter an Indonesian review or comment, and an IndoBERT model predicts its sentiment: positive, neutral, or negative. " +
+      "The model only understands Indonesian, so try an example below if you don't speak it.",
+    field: "Indonesian text", placeholder: "Example: Udah nunggu 2 jam, makanannya dingin.", go: "Check sentiment",
+    result: "Result", examples: "Examples", model: "View the model", code: "Code and training notebook",
+    positive: "Positive", neutral: "Neutral", negative: "Negative",
+    first: "On first use, your browser downloads a 126 MB model. Wi-Fi is recommended.",
+    empty: "Enter some text first.", loading: "Loading the model...", download: "Loading the model: {}%",
+    preparing: "Preparing the model...", computing: "Computing...", progress: "Model download",
+    failed: "The model could not be loaded. Check your internet connection and try again.",
+    about: "The model runs on your device, so the text you enter is not sent to a server. The int8 version in this demo reaches " +
+      "91.6% accuracy and 88.9% macro-F1 on the SmSA test set (500 texts), measured in the browser. These scores match the original fp32 " +
+      "model. A tuned TF-IDF and logistic regression baseline reaches 71.7% macro-F1. The neutral class is the weakest, especially for " +
+      "sad news or facts that contain “tidak” (not). The training data consists of reviews and comments, so short everyday sentences " +
+      "such as “aku ngantuk” (I'm sleepy) can be misjudged. Text beyond 128 word pieces is cut off.",
+  },
+};
+const EXAMPLES = [
+  ["Pelayanannya cepat banget, mantap!", "The service was really fast, great!"],
+  ["Udah nunggu 2 jam, makanannya dingin.", "Waited 2 hours, and the food was cold."],
+  ["Tokonya buka jam 9 pagi.", "The shop opens at 9 a.m."],
+  ["Nggak jelek kok", "It's not bad, actually"],
+  ["Tempatnya bagus tapi pelayanannya mengecewakan", "Nice place, but the service was disappointing"],
+];
 const MAX_TOKENS = 128;
 const $ = (id) => document.getElementById(id);
 
-function status(msg, isError = false) {
-  $("status").textContent = msg;
+// Pengunjung berbahasa Indonesia melihat teks Indonesia, selain itu Inggris.
+let lang = /^(id|in)\b/i.test(navigator.language) ? "id" : "en";
+let current = ["first"]; // status terakhir: [kunci teks, angka, apakah error]
+let rows; // hasil terakhir, supaya ikut berganti bahasa
+
+function status(key, value, isError = false) {
+  current = [key, value, isError];
+  $("status").textContent = key ? T[lang][key].replace("{}", value) : "";
   $("status").classList.toggle("err", isError);
+}
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.title = T[lang].title;
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = T[lang][el.dataset.t];
+  $("text").placeholder = T[lang].placeholder;
+  $("progress").setAttribute("aria-label", T[lang].progress);
+  $("lang").textContent = lang === "id" ? "English" : "Bahasa Indonesia";
+  $("lang").lang = lang === "id" ? "en" : "id";
+  status(...current);
+  if (rows) show();
 }
 
 let ready; // janji pemuatan model, dibuat sekali saat pertama dipakai
@@ -101,7 +158,7 @@ async function load() {
     const pct = Math.min(100, (100 * p.loaded) / p.total);
     $("progress").hidden = false;
     $("progress").value = pct;
-    status(pct < 100 ? `Memuat model: ${Math.round(pct)}%` : "Menyiapkan model...");
+    pct < 100 ? status("download", Math.round(pct)) : status("preparing");
   };
   const [tokenizer, model, temp] = await Promise.all([
     AutoTokenizer.from_pretrained(id),
@@ -123,34 +180,36 @@ async function predict(text) {
 }
 window.predictSentiment = predict;
 
-function show(rows) {
-  $("label").textContent = LABELS[rows[0].label];
+function show() {
+  const top = rows[0].label;
+  $("label").textContent = `${T[lang][top]} (${T[lang === "id" ? "en" : "id"][top]})`;
   $("bars").replaceChildren(...rows.map(({ label, p }) => {
     const row = document.createElement("div");
     row.className = "row";
     row.innerHTML = '<span></span><div class="track"><div class="bar"></div></div><span class="pct"></span>';
-    row.children[0].textContent = LABELS[label];
+    row.children[0].textContent = T[lang][label];
     row.querySelector(".bar").style.width = `${p * 100}%`;
-    row.children[2].textContent = p.toLocaleString("id-ID", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    row.children[2].textContent = p.toLocaleString(lang, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
     return row;
   }));
-  $("result").hidden = false;
 }
 
 async function run() {
   if ($("go").disabled) return;
   const text = $("text").value.trim();
-  if (!text) { status("Tulis dulu kalimatnya.", true); $("text").focus(); return; }
+  if (!text) { status("empty", "", true); $("text").focus(); return; }
   const buttons = [$("go"), ...$("examples").children];
   buttons.forEach((b) => (b.disabled = true));
   $("result").hidden = true;
-  status(ready ? "Menghitung..." : "Memuat model...");
+  status(ready ? "computing" : "loading");
   try {
-    show(await predict(text));
+    rows = await predict(text);
+    show();
+    $("result").hidden = false;
     status("");
   } catch (e) {
     console.error(e);
-    status("Model gagal dimuat. Periksa koneksi internetmu, lalu coba lagi.", true);
+    status("failed", "", true);
   } finally {
     $("progress").hidden = true;
     buttons.forEach((b) => (b.disabled = false));
@@ -161,13 +220,21 @@ $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
 $("text").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); run(); }
 });
-for (const t of EXAMPLES) {
+for (const [t, translation] of EXAMPLES) {
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = t;
+  const id = document.createElement("span");
+  id.lang = "id";
+  id.textContent = t;
+  const en = document.createElement("small");
+  en.lang = "en";
+  en.textContent = translation;
+  b.append(id, en);
   b.addEventListener("click", () => { $("text").value = t; run(); });
   $("examples").append(b);
 }
+$("lang").addEventListener("click", () => setLang(lang === "id" ? "en" : "id"));
+setLang(lang);
 </script>
 </body>
 </html>
